@@ -1,0 +1,73 @@
+# validation_rotor.yaml
+#
+# Knight & Hefner (1937) validation rotor configuration.
+#
+# Every value below is tagged with its source:
+#   [BRIEF]      - taken directly from the project brief table
+#   [ASSUMPTION] - a PROJECT ASSUMPTION we are adopting, not given by
+#                  the brief; must be justified/flagged in the report
+#   [REQUIRED]   - DATA REQUIRED. This is a placeholder value only, and
+#                  MUST be replaced with the real value before any
+#                  reported result is meaningful. The solver will run
+#                  with the placeholder so the code can be exercised,
+#                  but do not use placeholder-based results in the report.
+
+geometry:
+  R: 0.762                # [BRIEF] blade radius, m
+  root_cutout: 0.125       # [BRIEF] root cutout, m
+  B: 4                     # [USER SELECTED] finalized during Phase 5
+                            #        elicitation (was a [REQUIRED]
+                            #        placeholder defaulted to 2 in Phase 1-4)
+  root_chord: 0.0508       # [BRIEF] chord, m (constant / untapered)
+  tip_chord: 0.0508        # [BRIEF] same as root_chord -> rectangular blade
+  twist_root_deg: 0.0      # [ASSUMPTION] untwisted blade -- brief does not
+  twist_tip_deg: 0.0       #              state a twist distribution for
+                            #              this rotor
+
+airfoil:
+  model: knight_hefner      # [BRIEF] Cl = 5.75*alpha, Cd = 0.0113 + 1.25*alpha^2
+                            #         (alpha in radians -- see src/airfoil.py)
+
+atmosphere:
+  altitude_m: 0.0           # [ASSUMPTION] Knight & Hefner tests assumed
+  delta_isa_K: 0.0           #              sea-level static, standard day
+
+operating_point:
+  rpm: 1200.0                # [REQUIRED] PLACEHOLDER ONLY. The brief does not
+                              #            state the test RPM. Replace with the
+                              #            real Knight & Hefner test RPM before
+                              #            using results for validation/report.
+  collective_deg_range:       # [REQUIRED] PLACEHOLDER ONLY. The brief does not
+    start: 4.0                #            state the collective range tested.
+    stop: 14.0                 #            Replace with the real tested range.
+    step: 2.0
+
+stall_criterion:
+  alpha_stall_deg: 12.0       # [ASSUMPTION] Not specified by the brief for this
+                                #              linear, non-stalling analytic Cl/Cd
+                                #              model. Adopted as a configurable
+                                #              PROJECT ASSUMPTION purely to flag
+                                #              "high angle of attack" operating
+                                #              points -- NOT a validated stall
+                                #              angle for this airfoil model.
+
+mach_limit:
+  mach_max: 0.85                # [ASSUMPTION] Not specified by the brief.
+                                  #              Conventional-airfoil drag-
+                                  #              divergence guideline adopted as a
+                                  #              configurable PROJECT ASSUMPTION
+                                  #              design limit, used by
+                                  #              src/limits.py::check_tip_mach.
+
+forward_flight_demo:
+  V_axial_ms: 10.0              # [REQUIRED-ish] PLACEHOLDER forward speed used
+                                  #              only by main.py's Phase 2 demo
+                                  #              sweep -- replace with a
+                                  #              meaningful cruise speed once the
+                                  #              tiltrotor aircraft is defined
+                                  #              (Phase 5).
+  collective_deg: 12.0          # [PLACEHOLDER] collective used for the forward-
+                                  #              flight demo point in main.py.
+
+numerics:
+  n_stations: 30               # radial discretization count

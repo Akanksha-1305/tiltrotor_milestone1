@@ -1,0 +1,147 @@
+# aircraft.yaml
+#
+# Phase 5: preliminary twin-rotor tiltrotor aircraft definition.
+#
+# This file holds only the INPUT requirements/assumptions. The actual
+# rotor geometry (R, chord, RPM, trim collective, etc.) is DERIVED from
+# these by studies/rotor_design.py and written to
+# config/aircraft_derived.yaml -- never hand-edit that file, regenerate
+# it by rerunning the script (brief Section 19: reproducibility).
+#
+# Every value below is tagged with its provenance:
+#   [USER]       - selected by the team/user during Phase 5 elicitation
+#   [ASSUMPTION] - a PROJECT ASSUMPTION, must be justified/discussed in
+#                  the report
+#   [REFERENCE]  - grounded in a cited external source (not a specific
+#                  real aircraft's published spec -- see comments for
+#                  the source and what was taken from it)
+#
+# IMPORTANT: this is a NOTIONAL preliminary design for a coursework
+# project. It is NOT any real, existing aircraft.
+
+mission:
+  role: "Medical evacuation (MEDEVAC)"   # [USER]
+  design_philosophy: >
+    Twin-proprotor tiltrotor sized to combine helicopter-mode hover
+    (for unprepared/confined landing zones near an incident site) with
+    airplane-mode cruise speed (for rapid patient transport to a
+    hospital), which is the standard rationale for choosing a tiltrotor
+    over a conventional helicopter for MEDEVAC. Low disk loading is
+    prioritized over top cruise speed to reduce hover downwash near
+    rescuers/patients and unprepared landing surfaces -- see
+    disk_loading_lb_ft2 below. [ASSUMPTION, rationale]
+
+mass_breakdown:
+  gross_mass_kg: 4500.0        # [USER] mid-point of the selected "Medium
+                                 #        (3000-5000 kg)" gross-weight class
+  empty_mass_fraction: 0.58     # [ASSUMPTION] typical VTOL/tiltrotor empty-
+                                 #        weight-to-MTOW fraction; empty_mass
+                                 #        = fraction * gross_mass
+  payload_kg: 450.0             # [ASSUMPTION] MEDEVAC payload breakdown:
+                                 #        2 medical crew (~180 kg) + patient
+                                 #        + stretcher (~120 kg) + medical
+                                 #        equipment (~150 kg)
+  # fuel_mass_kg is DERIVED = gross_mass - empty_mass - payload (see
+  # aircraft_derived.yaml), not set here, to guarantee mass closure.
+
+rotor_design_targets:
+  B: 4                          # [USER] blades per rotor, selected during
+                                 #        Phase 5 elicitation
+  disk_loading_lb_ft2: 10.0     # [REFERENCE] Rescue/MEDEVAC-oriented tiltrotor
+                                 #        concept studies specifically target
+                                 #        LOW disk loading (~10 lb/ft^2) to
+                                 #        reduce downwash near casualties and
+                                 #        rescue personnel and to ease hover
+                                 #        at altitude, versus the general
+                                 #        tiltrotor range of 10-26 lb/ft^2 seen
+                                 #        across concepts from light UAM
+                                 #        (~15-20 lb/ft^2) to the V-22
+                                 #        (~26 lb/ft^2). Source: VFS "Cutting
+                                 #        Edge in Tiltrotor Technology" student
+                                 #        design paper (rescue-oriented tiltrotor,
+                                 #        chose ~10 lb/ft^2 for this exact
+                                 #        reason) -- https://vfs.umd.edu/assets/downloads/2011_excalibur.pdf
+  tip_mach_hover_target: 0.60   # [REFERENCE] representative proprotor hover
+                                 #        tip Mach number (full-scale proprotors
+                                 #        commonly operate in the ~0.5-0.65 hover
+                                 #        tip Mach range); used to size hover RPM
+  cruise_rpm_fraction: 0.80     # [ASSUMPTION] variable-RPM tiltrotors reduce
+                                 #        rotor speed for cruise (propeller mode)
+                                 #        relative to hover RPM; 0.80 is a
+                                 #        representative reduction fraction, not
+                                 #        a specific aircraft's published value
+  CT_over_sigma_target: 0.12    # [REFERENCE] representative proprotor blade
+                                 #        loading coefficient; a NASA/VFS scaled
+                                 #        proprotor wind-tunnel test article
+                                 #        (OPT5-derived) used CT/sigma_mean=0.123
+                                 #        at its hover design point -- https://ntrs.nasa.gov/api/citations/20230004067/downloads/VFS2023_FINAL.pdf
+  taper_ratio: 0.8               # [ASSUMPTION] mild physical taper (tip chord
+                                 #        smaller than root), conventional
+                                 #        practice to reduce tip stress/weight
+                                 #        and tip stall risk. NOTE: the Phase 4
+                                 #        taper_study.py sweep (at FIXED
+                                 #        collective, not fixed thrust) showed
+                                 #        FM increasing with taper ratio -- this
+                                 #        is discussed explicitly in
+                                 #        rotor_design.py's printed rationale,
+                                 #        since that trend conflates added
+                                 #        solidity with pure taper shape and is
+                                 #        NOT used to justify this choice.
+  twist_tip_deg: -12.0           # [ASSUMPTION] moderate washout (twist_root
+                                 #        fixed at 0 deg). Real proprotors often
+                                 #        use much higher built-in twist
+                                 #        (~30-50 deg total) to cover both hover
+                                 #        and high-advance-ratio cruise
+                                 #        efficiently; -12 deg is a hover-biased
+                                 #        compromise appropriate for this
+                                 #        Milestone's scope (joint hover/cruise
+                                 #        twist optimization is out of scope).
+  root_cutout_fraction: 0.15    # [ASSUMPTION] typical proprotor root cutout as
+                                 #        a fraction of R (hub/pitch-mechanism
+                                 #        region)
+
+operating_point:
+  collective_deg_range:
+    start: 14.0                 # [ASSUMPTION] placeholder bracket for hover
+    stop: 28.0                   #        maps in Phase 6; refine once real
+                                  #        hover-ceiling/margin conditions are
+                                  #        defined. Trim collective at sea-level
+                                  #        design hover is computed by
+                                  #        rotor_design.py and falls inside
+                                  #        this bracket (verified there).
+
+power_and_drivetrain:
+  drivetrain_efficiency: 0.95   # [ASSUMPTION] combined transmission/accessory
+                                 #        loss factor (5% loss), typical order
+                                 #        of magnitude for turboshaft-driven
+                                 #        rotorcraft drivetrains
+  installed_power_margin: 1.15  # [ASSUMPTION] preliminary margin over
+                                 #        computed hover shaft power, covering
+                                 #        climb/maneuver/hot-day reserve; NOT a
+                                 #        substitute for a real engine-deck-based
+                                 #        power-available model (deferred to
+                                 #        Phase 6/7's propulsion.py)
+
+atmosphere:
+  altitude_m: 0.0                # [ASSUMPTION] sea-level standard-day design point
+  delta_isa_K: 0.0
+
+airfoil:
+  model: knight_hefner            # [CARRIED OVER] same analytic model used for
+                                   #        the validation rotor -- NOT a real
+                                   #        proprotor airfoil. A real design
+                                   #        would use a dedicated proprotor
+                                   #        airfoil polar (DATA REQUIRED, see
+                                   #        src/airfoil.py's table_lookup_cl_cd
+                                   #        placeholder for where to plug it in).
+
+stall_criterion:
+  alpha_stall_deg: 12.0           # [ASSUMPTION] same threshold as the
+                                   #        validation rotor config, carried
+                                   #        over for consistency
+
+mach_limit:
+  mach_max: 0.85                  # [ASSUMPTION] same as validation_rotor.yaml
+
+numerics:
+  n_stations: 30

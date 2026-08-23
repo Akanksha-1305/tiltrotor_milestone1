@@ -1,0 +1,33 @@
+_GENERATED_BY: pages/3_Aircraft_Design.py (Streamlit) -- do not hand-edit
+mass_breakdown:
+  gross_mass_kg: 4500.0
+  empty_mass_kg: 2610.0
+  payload_kg: 450.0
+  fuel_mass_kg: 1440.0
+rotor_geometry:
+  R_m: 3.829996834348604
+  root_cutout_m: 0.5744995251522905
+  B: 4
+  root_chord_m: 0.2611402905657359
+  tip_chord_m: 0.20891223245258872
+  taper_ratio: 0.8
+  twist_root_deg: 0.0
+  twist_tip_deg: -12.0
+  solidity: 0.07813184792243515
+rpm_schedule:
+  hover_rpm: 509.06861497580127
+  cruise_rpm: 407.25489198064105
+hover_design_point:
+  trim_collective_deg: 21.96460293261574
+  thrust_per_rotor_N: 22064.962403974838
+  power_per_rotor_W: 469677.1684540912
+  CT: 0.009375821709889303
+  CP: 0.0009774673096461942
+  FM: 0.6567449934496773
+  feasible: true
+  max_alpha_deg: 9.559745041587316
+  tip_mach: 0.6
+power_estimate:
+  hover_shaft_power_total_W: 939354.3369081824
+  hover_input_power_total_W: 988794.0388507183
+  installed_power_estimate_W: 1137113.1446783259

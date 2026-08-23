@@ -1,0 +1,87 @@
+# mission.yaml
+#
+# Phase 7: Mission Planner v1 configuration. Aircraft/rotor geometry and
+# RPM schedule come from config/aircraft_derived.yaml (Phase 5 output);
+# this file holds only mission-level assumptions not already defined
+# elsewhere.
+#
+# Tags: [REFERENCE] = grounded in a cited external source,
+#       [ASSUMPTION] = PROJECT ASSUMPTION, must be justified in the report.
+
+propulsion:
+  sfc_kg_per_kWh: 0.279          # [REFERENCE] LHTEC T800 turboshaft (~1166 kW
+                                  #   class, comparable to this aircraft's
+                                  #   ~1137 kW installed power estimate)
+                                  #   -- https://en.wikipedia.org/wiki/LHTEC_T800
+  critical_altitude_m: 3000.0    # [ASSUMPTION, Phase 8] altitude above which
+                                  #   power lapses with density even on a
+                                  #   standard day, used by the flat-rated
+                                  #   power-available model (src/propulsion.py
+                                  #   power_available_W_v2). A real engine-
+                                  #   specific critical altitude is DATA
+                                  #   REQUIRED and not available here.
+
+drag:
+  flat_plate_area_m2: 3.255      # [REFERENCE, Phase 8] equivalent flat-plate
+                                  #   parasite drag area, cited from a real
+                                  #   UH-60L Black Hawk drag figure (35.04
+                                  #   ft^2). Used DIRECTLY (not scaled to this
+                                  #   aircraft's size), so treat as an
+                                  #   order-of-magnitude anchor only -- see
+                                  #   src/drag.py's module docstring caveat.
+
+reserve_policy:
+  reserve_fuel_fraction: 0.20    # [ASSUMPTION] fraction of TOTAL fuel load
+                                  #   held back as unusable reserve. A
+                                  #   simplification of the common rotorcraft
+                                  #   VFR practice of carrying a fixed-TIME
+                                  #   (e.g. 20-minute) reserve; a time-based
+                                  #   reserve would need iterating against
+                                  #   the actual loiter fuel flow, which is
+                                  #   itself mass-dependent -- deferred
+                                  #   beyond this Milestone's scope.
+
+cruise_assumptions:
+  L_over_D: 8.0                  # [LEGACY, Phase 7] notional airplane-mode
+                                  #   lift-to-drag ratio -- SUPERSEDED by the
+                                  #   Phase 8 flat-plate-area drag model below
+                                  #   as the default (src/drag.py), kept here
+                                  #   only for backward-compatible/comparison
+                                  #   runs (run_mission(drag_model="L_over_D")).
+  true_airspeed_m_s: 70.0        # [ASSUMPTION, REVISED Phase 8] cruise true
+                                  #   airspeed. Originally set to 78 m/s
+                                  #   (Phase 6.2's peak-efficiency point, found
+                                  #   using the optimistic L/D=8 assumption).
+                                  #   Phase 8's more realistic flat-plate-area
+                                  #   drag model (grounded in a cited UH-60
+                                  #   figure) showed the true max feasible
+                                  #   cruise speed at this design's installed
+                                  #   power is only ~72-73 m/s (~141-142 kt),
+                                  #   not 78 m/s -- 70 m/s keeps a safety
+                                  #   margin below that limit. See README
+                                  #   Section 9 for the full diagnosis.
+
+wind:
+  headwind_m_s: 5.0               # [ASSUMPTION] positive = headwind (reduces
+                                  #   ground speed), negative = tailwind.
+                                  #   Applied only to cruise segments.
+
+numerics:
+  dt_s: 30.0                      # mission time-step, seconds
+  n_stations: 25                  # BEMT radial stations (reduced from 30
+                                  #   for per-timestep runtime; Phase 1-6
+                                  #   convergence tests already establish
+                                  #   this solver is well-behaved at this
+                                  #   resolution)
+  hover_collective_bracket_deg: [4.0, 40.0]   # trim search bracket for
+                                  #   hover/climb/descent/loiter segments
+  cruise_collective_bracket_deg: [10.0, 65.0]  # trim search bracket for
+                                  #   cruise segments (matches Phase 6.2's
+                                  #   forward-flight sweep range)
+
+collective_limits:
+  hover_deg_range: [14.0, 28.0]   # [CARRIED OVER] from aircraft.yaml's
+                                  #   operating_point.collective_deg_range
+  cruise_deg_range: [10.0, 65.0]  # [ASSUMPTION] allowed operational range
+                                  #   for cruise, matching Phase 6.2's
+                                  #   demonstrated feasible envelope

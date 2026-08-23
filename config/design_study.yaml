@@ -1,0 +1,44 @@
+# design_study.yaml
+#
+# Configuration for the Phase 4 design-variable studies
+# (solidity/blade-number, taper ratio, twist).
+#
+# Baseline geometry/airfoil/atmosphere are taken directly from
+# config/validation_rotor.yaml (the "validation rotor... or another
+# documented baseline" per brief Section 4) -- only the operating point
+# (RPM, collective) and the swept ranges are defined here, so there is
+# a single source of truth for the baseline geometry.
+#
+# All swept ranges use >= 4 values, per the brief's requirement
+# ("Use at least four meaningful values for each continuous variable").
+
+operating_point:
+  rpm: 1200.0            # [PLACEHOLDER] same caveat as validation_rotor.yaml --
+                           #               brief does not specify a design-study
+                           #               RPM; replace once a real baseline is
+                           #               chosen (or reuse the aircraft's rotor
+                           #               RPM once Phase 5 defines it).
+  collective_deg: 10.0    # [PLACEHOLDER] fixed collective held across every
+                           #               sweep, so only the swept geometric
+                           #               variable changes between runs.
+
+solidity_study:
+  # Solidity is varied by scaling the (constant) blade chord relative to
+  # the baseline validation-rotor chord (0.0508 m), holding blade number
+  # B fixed at the baseline value. This gives a CONTINUOUS solidity
+  # sweep, satisfying ">= 4 meaningful values" more naturally than the
+  # discrete B in {2,3,4,5} option also permitted by the brief.
+  chord_scale_factors: [0.6, 0.8, 1.0, 1.2, 1.4]   # multiplies baseline chord
+
+taper_study:
+  # Taper ratio = tip_chord / root_chord. root_chord is held fixed at
+  # the baseline chord; tip_chord is varied to hit each target ratio.
+  taper_ratios: [0.5, 0.75, 1.0, 1.25, 1.5]
+
+twist_study:
+  # Blade twist, root_cutout to tip, degrees. twist_root_deg is held
+  # fixed at 0 for every case; twist_tip_deg is swept directly through
+  # the values below. Negative twist_tip_deg = WASHOUT (tip pitched
+  # LOWER than root, the conventional load-alleviating twist).
+  # Positive would be wash-IN (tip pitched higher than root).
+  twist_tip_deg_values: [0.0, -4.0, -8.0, -12.0, -16.0]

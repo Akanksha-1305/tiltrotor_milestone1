@@ -1,0 +1,66 @@
+# comparable_rotors.yaml
+#
+# Phase 6.3: reference data for comparable-rotor benchmarking (brief
+# Section 6.3). Every numeric value below is either DIRECTLY CITED from
+# a specific source (marked [CITED], with URL) or DERIVED by us from
+# cited raw data using a shown formula (marked [DERIVED]). Nothing here
+# is invented or attributed to a real aircraft without a source.
+#
+# These are NOT this project's own design outputs -- they are published
+# reference figures for other, real rotorcraft, used only for
+# comparison. Per academic-integrity guidance, no attempt is made to
+# reproduce a complete specification of either aircraft; only the
+# specific figures needed for the nondimensional comparison are
+# included.
+
+xv15:
+  name: "Bell/NASA XV-15 (research tiltrotor)"
+  R_m: 3.81                    # [CITED] radius = diameter/2, 150 in radius
+                                 #   (25 ft diameter) -- https://en.wikipedia.org/wiki/Bell_XV-15
+  B: 3                          # [CITED] 3 blades per rotor
+  solidity: 0.089                # [CITED] directly reported rotor solidity
+                                 #   -- Acree/NASA XV-15 rotor description
+                                 #   (arXiv/NASA technical report on
+                                 #   tiltrotor rotor aeroelastic analysis)
+  twist_total_deg: -40.25        # [CITED] linear blade twist, root to tip
+  gross_mass_kg: 6804.0          # [CITED] design gross weight
+                                 #   -- Smithsonian National Air and Space
+                                 #   Museum XV-15 aircraft page
+  hover_rpm: 589.0               # [CITED] typical hover operating RPM
+                                 #   (~98% of the 601 RPM 100% design speed)
+                                 #   -- NASA technical report on XV-15
+                                 #   rotor/wing aeroelastic stability
+  source_urls:
+    - "https://en.wikipedia.org/wiki/Bell_XV-15"
+    - "https://airandspace.si.edu/collection-objects/bell-boeing-xv-15/nasm_A19940017000"
+
+v22:
+  name: "Bell-Boeing V-22 Osprey (production tiltrotor)"
+  R_m: 5.79                     # [CITED] radius = diameter/2, 38 ft diameter
+  B: 3                           # [CITED] 3 blades per rotor
+  hover_tip_speed_m_s: 201.75    # [CITED] 661.90 ft/s hover tip speed
+                                 #   -- V-22 factsheet (popasmoke.com,
+                                 #   Naval Air Systems Command data)
+  FM_isolated_rotor_test: 0.808  # [CITED] maximum figure of merit measured
+                                 #   in a large-scale isolated V-22 rotor
+                                 #   wind-tunnel test (McVeigh et al.)
+  FM_baseline_flight_blade: 0.759  # [CITED] hover FM reported for the
+                                 #   "current V-22" blade design in a
+                                 #   proprotor blade-design patent
+                                 #   document's comparison table
+  eta_cruise_baseline_blade: 0.836  # [CITED] cruise propulsive efficiency
+                                 #   reported for the same "current V-22"
+                                 #   baseline blade, same source
+  source_urls:
+    - "https://www.popasmoke.com/wp-content/uploads/2016/06/V22factsheet.pdf"
+    - "McVeigh, M.A. et al., large-scale V-22 rotor performance test (NASA/Bell)"
+    - "Proprotor blade shape patent document, V-22 baseline comparison table"
+
+notes: >
+  solidity for the V-22 was NOT computed here: the only V-22 spec-sheet
+  figure found for blade area was ambiguous about whether it represented
+  a single blade or all three blades combined, and the two
+  interpretations gave solidity values differing by a factor of 3
+  (0.23 vs 0.69) -- neither independently confirmed. Rather than present
+  an uncertain derived number as fact, V-22 solidity is left blank in
+  this comparison; only the values with an unambiguous source are used.

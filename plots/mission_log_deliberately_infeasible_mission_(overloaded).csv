@@ -1,0 +1,2 @@
+t_s,segment,segment_type,altitude_m,gross_mass_kg,fuel_mass_kg,payload_kg,collective_deg,T_per_rotor_N,P_per_rotor_W,power_required_total_W,power_available_W,power_margin_W,fuel_flow_kg_s,feasible,failed_constraint
+0.0,Takeoff hover (base),hover,0.0,6350.0,1440.0,2300.0,26.242146176995696,31136.11372517386,795296.9671493163,1674309.4045248765,1137113.1446783259,-537196.2598465506,0.12975897885067794,False,STALL_LIMIT_EXCEEDED
